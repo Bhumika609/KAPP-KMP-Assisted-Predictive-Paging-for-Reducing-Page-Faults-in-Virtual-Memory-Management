@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KAPP Simulator</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- Chart.js CDN (if offline, download and serve locally) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title">KAPP — KMP-Assisted Predictive Paging</div>
+    <div class="subtitle">Dark cyan dashboard</div>
+  </div>
+
+  <div class="container">
+    <div class="panel left">
+      <label>Reference string (space-separated)</label>
+      <textarea id="ref" rows="4">1 2 3 4 1 2 3 4 1 2 3 4</textarea>
+
+      <label>Frame size</label>
+      <input id="frames" type="number" value="3" min="1" max="10"/>
+
+      <label>Base policy</label>
+      <select id="base">
+        <option>LRU</option>
+        <option>FIFO</option>
+      </select>
+
+      <label><input type="checkbox" id="use_kmp" checked/> Enable KMP Prediction</label>
+
+      <label>KMP window size</label>
+      <input id="kmp_window" type="number" value="4" min="1" max="12"/>
+
+      <label>Action</label>
+      <select id="action">
+        <option value="prefetch">prefetch</option>
+        <option value="protect">protect</option>
+      </select>
+
+      <div class="buttons">
+        <button id="run">Run simulation</button>
+        <button id="animate">Run animation</button>
+        <button id="graph">Comparison graph</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="panel right">
+      <div id="results_card" class="card">
+        <div class="card-title">Results</div>
+        <div id="results_text">Run a simulation to see results.</div>
+      </div>
+
+      <div id="chart_card" class="card hidden">
+        <canvas id="chart_canvas"></canvas>
+      </div>
+
+      <div id="anim_card" class="card hidden">
+        <div class="card-title">Animation (KAPP)</div>
+        <canvas id="anim_canvas" width="600" height="160"></canvas>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
